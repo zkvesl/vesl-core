@@ -6,18 +6,14 @@ on:
   pull_request:
     branches: [main]
 
-# AUDIT 2026-05-19 H-22: the test / audit / clippy jobs check out the
-# sibling nockchain monorepo at NOCK_PIN so vesl-core's nockchain
-# path-deps resolve. NOCK_PIN mirrors jam-determinism.yml and sync.sh —
-# scripts/check-pins.sh gates the match.
-#
-# Same pattern for VESL_WALLET_PIN: vesl-core has path-deps to
-# `../../../vesl-wallet/crates/{vesl-signing,vesl-wallet-spec,vesl-wallet}`,
-# so CI checks out vesl-wallet as a sibling. Bump this when vesl-wallet
-# ships a compatible release.
+# The crates link nockchain and vesl-wallet by git at full revs, so the
+# test / audit / clippy jobs need no sibling checkouts. NOCK_PIN and
+# VESL_WALLET_PIN record those revs: scripts/check-pins.sh refuses a crate
+# whose git link names any other rev, and NOCK_PIN must also match
+# jam-determinism.yml and docker/NOCKCHAIN_COMMIT.
 env:
   NOCK_PIN: 73877be29bd1fafeeade1be7b95aebb0f64d8382
-  VESL_WALLET_PIN: 573e8fcd00205a310ad94538cfbbe2eb0777b17b
+  VESL_WALLET_PIN: 550f86df2cac0a678f3611770e8e477ec63315a9
 
 jobs:
   check-pins:
@@ -34,18 +30,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: vesl-core
-      - name: Checkout nockchain (sibling)
-        uses: actions/checkout@v4
-        with:
-          repository: nockchain/nockchain
-          ref: ${{ env.NOCK_PIN }}
-          path: nockchain
-      - name: Checkout vesl-wallet (sibling)
-        uses: actions/checkout@v4
-        with:
-          repository: zkvesl/vesl-wallet
-          ref: ${{ env.VESL_WALLET_PIN }}
-          path: vesl-wallet
       - name: Install protoc
         # nockchain's nockapp-grpc-proto crate needs the protobuf compiler
         # at build-time; the runner image doesn't ship it.
@@ -72,18 +56,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: vesl-core
-      - name: Checkout nockchain (sibling)
-        uses: actions/checkout@v4
-        with:
-          repository: nockchain/nockchain
-          ref: ${{ env.NOCK_PIN }}
-          path: nockchain
-      - name: Checkout vesl-wallet (sibling)
-        uses: actions/checkout@v4
-        with:
-          repository: zkvesl/vesl-wallet
-          ref: ${{ env.VESL_WALLET_PIN }}
-          path: vesl-wallet
       - name: Install protoc
         # nockchain's nockapp-grpc-proto crate needs the protobuf compiler
         # at build-time; the runner image doesn't ship it.
@@ -102,18 +74,6 @@ jobs:
         uses: actions/checkout@v4
         with:
           path: vesl-core
-      - name: Checkout nockchain (sibling)
-        uses: actions/checkout@v4
-        with:
-          repository: nockchain/nockchain
-          ref: ${{ env.NOCK_PIN }}
-          path: nockchain
-      - name: Checkout vesl-wallet (sibling)
-        uses: actions/checkout@v4
-        with:
-          repository: zkvesl/vesl-wallet
-          ref: ${{ env.VESL_WALLET_PIN }}
-          path: vesl-wallet
       - name: Install protoc
         # nockchain's nockapp-grpc-proto crate needs the protobuf compiler
         # at build-time; the runner image doesn't ship it.

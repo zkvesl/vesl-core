@@ -6,6 +6,6 @@ description = "High-level Nock noun construction from Rust — NockStack helpers
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-# Nockchain monorepo crates — path-dep to sibling ../nockchain clone.
-nockvm = { path = "../../../nockchain/crates/nockvm/rust/nockvm" }
-nockapp = { path = "../../../nockchain/crates/nockapp", default-features = false }
+# Nockchain monorepo crates, by git at the pinned commit (NOCK_PIN).
+nockvm = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockapp = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382", default-features = false }

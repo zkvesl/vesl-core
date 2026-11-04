@@ -3375,6 +3375,7 @@ dependencies = [
 [[package]]
 name = "ibig"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "cfg-if",
  "num-traits",
@@ -4635,6 +4636,7 @@ dependencies = [
 [[package]]
 name = "murmur3"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 
 [[package]]
 name = "netlink-packet-core"
@@ -4713,6 +4715,7 @@ dependencies = [
 [[package]]
 name = "nockapp"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4773,6 +4776,7 @@ dependencies = [
 [[package]]
 name = "nockapp-grpc"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -4814,6 +4818,7 @@ dependencies = [
 [[package]]
 name = "nockapp-grpc-proto"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "anyhow",
  "glob",
@@ -4852,6 +4857,7 @@ dependencies = [
 [[package]]
 name = "nockchain-libp2p-io"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "async-trait",
  "bs58",
@@ -4883,6 +4889,7 @@ dependencies = [
 [[package]]
 name = "nockchain-math"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "argon2",
  "arrayref",
@@ -4916,6 +4923,7 @@ dependencies = [
 [[package]]
 name = "nockchain-types"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "alloy",
  "anyhow",
@@ -4938,6 +4946,7 @@ dependencies = [
 [[package]]
 name = "nockvm"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "autotools",
  "bincode",
@@ -4968,6 +4977,7 @@ dependencies = [
 [[package]]
 name = "nockvm_crypto"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "aes",
  "aes-siv",
@@ -4982,6 +4992,7 @@ dependencies = [
 [[package]]
 name = "nockvm_macros"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "quote",
  "syn 2.0.117",
@@ -5024,6 +5035,7 @@ dependencies = [
 [[package]]
 name = "noun-serde"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "bytes",
  "ibig 0.1.17",
@@ -5036,6 +5048,7 @@ dependencies = [
 [[package]]
 name = "noun-serde-derive"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "nockvm",
  "proc-macro2",
@@ -8127,6 +8140,7 @@ dependencies = [
 [[package]]
 name = "vesl-signing"
 version = "0.2.0"
+source = "git+https://github.com/zkvesl/vesl-wallet?rev=550f86df2cac0a678f3611770e8e477ec63315a9#550f86df2cac0a678f3611770e8e477ec63315a9"
 dependencies = [
  "bs58",
  "ibig 0.3.6",
@@ -8139,6 +8153,7 @@ dependencies = [
 [[package]]
 name = "vesl-wallet"
 version = "0.2.0"
+source = "git+https://github.com/zkvesl/vesl-wallet?rev=550f86df2cac0a678f3611770e8e477ec63315a9#550f86df2cac0a678f3611770e8e477ec63315a9"
 dependencies = [
  "bip39",
  "hmac",
@@ -8153,6 +8168,7 @@ dependencies = [
 [[package]]
 name = "vesl-wallet-spec"
 version = "0.2.0"
+source = "git+https://github.com/zkvesl/vesl-wallet?rev=550f86df2cac0a678f3611770e8e477ec63315a9#550f86df2cac0a678f3611770e8e477ec63315a9"
 
 [[package]]
 name = "virtue"
@@ -8193,6 +8209,7 @@ dependencies = [
 [[package]]
 name = "wallet-tx-builder"
 version = "0.1.17"
+source = "git+https://github.com/nockchain/nockchain?rev=73877be29bd1fafeeade1be7b95aebb0f64d8382#73877be29bd1fafeeade1be7b95aebb0f64d8382"
 dependencies = [
  "bytes",
  "nockapp",

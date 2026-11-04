@@ -6,12 +6,14 @@
 #
 # Currently supported pin type: `nock` (nockchain upstream).
 #
-# vesl-core's NOCK_PIN lives in three tracked sites:
+# vesl-core's NOCK_PIN lives in these tracked sites:
 #   .github/workflows/jam-determinism.yml  — CI's NOCK_PIN env
-#   .github/workflows/ci.yml               — CI's sibling-checkout NOCK_PIN env
+#   .github/workflows/ci.yml               — CI's NOCK_PIN env
 #   docker/NOCKCHAIN_COMMIT                 — the docker pin-of-record
+#   crates/*/Cargo.toml                     — every nockchain git link's rev
 #
-# Both must move together; this script writes both in one shot.
+# All must move together; this script writes them in one shot. Cargo.lock
+# follows on the next build (or `cargo update -p nockapp`).
 #
 # Pre-flight: SHA must be 40 lowercase hex chars AND reachable in the
 # nockchain repo (sibling ../nockchain/ rev-parse preferred; ls-remote
@@ -90,6 +92,13 @@ case "$TYPE" in
         sed -i -E "s/(NOCK_PIN:[[:space:]]*)[0-9a-f]{40}/\1$SHA/" "$CI_WF"
         # docker/NOCKCHAIN_COMMIT holds a bare SHA — overwrite it whole.
         printf '%s\n' "$SHA" > "$DOCKER_PIN"
+        # Each nockchain git link: rev = "<40hex>" on the same line.
+        for m in crates/*/Cargo.toml; do
+            if grep -q 'git = "https://github.com/nockchain/nockchain"' "$m"; then
+                sed -i -E "/git = \"https:\/\/github.com\/nockchain\/nockchain\"/s/(rev = \")[0-9a-f]{40}/\1$SHA/" "$m"
+                echo "updated $m"
+            fi
+        done
         echo "updated $JAM_WF"
         echo "updated $CI_WF"
         echo "updated $DOCKER_PIN"
@@ -97,5 +106,5 @@ case "$TYPE" in
 esac
 
 echo ""
-echo "Bumped $TYPE pin to $SHA in 3 site(s)."
+echo "Bumped $TYPE pin to $SHA."
 echo "Run scripts/check-pins.sh to verify; commit the diff."

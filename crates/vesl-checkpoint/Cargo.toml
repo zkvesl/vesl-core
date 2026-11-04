@@ -8,9 +8,9 @@ license = "MIT OR Apache-2.0"
 [dependencies]
 # nockapp's NockApp::export plus ExportedState encoding are the sole
 # upstream surface this crate consumes for snapshotting; resume() rides
-# the existing Cli::state_jam path inside boot::setup. Path-dep matches
-# every other vesl-core member.
-nockapp = { path = "../../../nockchain/crates/nockapp", default-features = false }
+# the existing Cli::state_jam path inside boot::setup. The git link at
+# the pinned commit matches every other vesl-core member.
+nockapp = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382", default-features = false }
 
 anyhow = "1.0"
 serde = { version = "1", features = ["derive"] }

@@ -16,32 +16,29 @@ nockchain-client-rs = { path = "../nockchain-client-rs" }
 # `crates/vesl-core/src/signing.rs` is now a backwards-compat shim
 # that delegates to vesl-signing; existing API ([Belt; 8]-flavored
 # `derive_pubkey`/`sign`/`key_from_seed_phrase`) is preserved.
-# Path dep during local development; switch to git-dep with v0.1.0
-# once the vesl-wallet repo cuts v0.1.0.
-vesl-signing = { path = "../../../vesl-wallet/crates/vesl-signing", default-features = false, features = ["json"] }
+# By git at the pinned vesl-wallet commit (VESL_WALLET_PIN in ci.yml).
+vesl-signing = { git = "https://github.com/zkvesl/vesl-wallet", rev = "550f86df2cac0a678f3611770e8e477ec63315a9", default-features = false, features = ["json"] }
 
 # Vesl wallet derivation spec — doc-only crate exposing role constants
 # + `DerivationPath`. No derivation logic — that lives in `vesl-wallet`.
-# Path-dep during local development; switch to git-dep with v0.1.0
-# alongside vesl-signing once end-to-end verification ships.
-vesl-wallet-spec = { path = "../../../vesl-wallet/crates/vesl-wallet-spec", default-features = false }
+# By git at the same vesl-wallet commit as vesl-signing.
+vesl-wallet-spec = { git = "https://github.com/zkvesl/vesl-wallet", rev = "550f86df2cac0a678f3611770e8e477ec63315a9", default-features = false }
 
 # Vesl wallet — high-level Hull-author API: BIP-39 mnemonic + custom
 # Cheetah-BIP32-over-Tip5 HD derivation, with per-role convenience
 # signers driven by `vesl-wallet-spec` constants. Provides the canonical
 # `key_from_seed_phrase` implementation that the local signing shim now
-# delegates to. Path-dep during local development; switch to git-dep
-# with v0.1.0 once the vesl-wallet repo cuts v0.1.0.
-vesl-wallet = { path = "../../../vesl-wallet/crates/vesl-wallet", default-features = false }
+# delegates to. By git at the same vesl-wallet commit as vesl-signing.
+vesl-wallet = { git = "https://github.com/zkvesl/vesl-wallet", rev = "550f86df2cac0a678f3611770e8e477ec63315a9", default-features = false }
 
-# Nockchain monorepo crates — path-dep to sibling ../nockchain clone.
-nockapp = { path = "../../../nockchain/crates/nockapp", default-features = false }
-nockvm = { path = "../../../nockchain/crates/nockvm/rust/nockvm" }
-nockchain-math = { path = "../../../nockchain/crates/nockchain-math" }
-nockchain-types = { path = "../../../nockchain/crates/nockchain-types" }
-noun-serde = { path = "../../../nockchain/crates/noun-serde" }
-nockvm_macros = { path = "../../../nockchain/crates/nockvm/rust/nockvm_macros" }
-ibig = { path = "../../../nockchain/crates/nockvm/rust/ibig" }
+# Nockchain monorepo crates, by git at the pinned commit (NOCK_PIN).
+nockapp = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382", default-features = false }
+nockvm = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockchain-types = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+noun-serde = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockvm_macros = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+ibig = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
 
 # Standard deps
 anyhow = "1.0"
@@ -56,7 +53,7 @@ clap = { version = "4", features = ["derive"], optional = true }
 # Upstream wallet planner — fee-formula cross-check only. Its word
 # counting prices `hax` at one word and cannot cost a proof-carrying
 # witness, so the fee module counts nouns itself.
-wallet-tx-builder = { path = "../../../nockchain/crates/wallet-tx-builder" }
+wallet-tx-builder = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
 
 [features]
 default = []

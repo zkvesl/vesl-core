@@ -6,13 +6,13 @@ description = "Nockchain gRPC client — chain queries, wallet coordination, Not
 license = "MIT OR Apache-2.0"
 
 [dependencies]
-# Nockchain monorepo crates — path-dep to sibling ../nockchain clone.
-nockvm = { path = "../../../nockchain/crates/nockvm/rust/nockvm" }
-nockapp = { path = "../../../nockchain/crates/nockapp", default-features = false }
-nockapp-grpc = { path = "../../../nockchain/crates/nockapp-grpc" }
-nockchain-types = { path = "../../../nockchain/crates/nockchain-types" }
-nockchain-math = { path = "../../../nockchain/crates/nockchain-math" }
-noun-serde = { path = "../../../nockchain/crates/noun-serde" }
+# Nockchain monorepo crates, by git at the pinned commit (NOCK_PIN).
+nockvm = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockapp = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382", default-features = false }
+nockapp-grpc = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockchain-types = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+noun-serde = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
 
 # Vesl extracted crates
 nockchain-tip5-rs = { path = "../nockchain-tip5-rs" }

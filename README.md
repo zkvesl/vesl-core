@@ -42,23 +42,23 @@ Each primitive facade exposes `build_<name>_*_poke` builders for every primary c
 
 ## Manual setup
 
-vesl-core path-deps a sibling [nockchain](https://github.com/nockchain/nockchain) clone for `nockapp`, `nockvm`, and the math crates, and a sibling [vesl-wallet](https://github.com/zkvesl/vesl-wallet) for `vesl-signing`. Layout assumed by the workspace:
+The crates link [nockchain](https://github.com/nockchain/nockchain) (`nockapp`, `nockvm`, the math crates) and [vesl-wallet](https://github.com/zkvesl/vesl-wallet) (`vesl-signing`, `vesl-wallet-spec`, `vesl-wallet`) by git at full revs, `NOCK_PIN` and `VESL_WALLET_PIN` in `.github/workflows/ci.yml`; `cargo build` fetches them. To build against a local checkout of either, add an untracked `.cargo/config.toml` with a `[patch."https://github.com/..."]` table; never commit one.
+
+The templates and the kernel builds still use a sibling nockchain clone (the templates' path-deps, honk and the Hoon tree):
 
 ```
 <parent>/
   vesl-core/         (this repo)
   nockchain/         (sibling clone, checked out at NOCK_PIN)
-  vesl-wallet/       (sibling clone)
 ```
-
-If your layout differs, edit `crates/*/Cargo.toml` path-deps.
 
 ### Toolchain
 
 | Piece | What it tracks | Where the pin lives |
 |---|---|---|
 | Rust | `nightly-2026-04-03` — the same nightly nockchain pins | `rust-toolchain.toml` |
-| nockchain | upstream `master` | `NOCK_PIN` in `.github/workflows/ci.yml` |
+| nockchain | upstream `master` | `NOCK_PIN` in `.github/workflows/ci.yml`, and each crate's git `rev` |
+| vesl-wallet | `main` | `VESL_WALLET_PIN` in `.github/workflows/ci.yml`, and each crate's git `rev` |
 | honk | `master` plus a few compiler fixes staged on `sobchek/nockchain` pending upstream review | `HONK_REV` in `.github/workflows/jam-determinism.yml` |
 
 The nightly is pinned to a date, not floating. `nockvm` uses the unstable `core::hint::cold_path()`, so a bare `nightly` is a build waiting to break on a toolchain you didn't choose. When nockchain moves its nightly, this repo moves with it.

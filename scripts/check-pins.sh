@@ -1,11 +1,16 @@
 #!/usr/bin/env bash
 # Validate every upstream PIN in vesl-core.
 #
-# vesl-core pins one upstream: nockchain (NOCK_PIN). Two sites carry
-# the value:
+# vesl-core pins two upstreams: nockchain (NOCK_PIN) and vesl-wallet
+# (VESL_WALLET_PIN). NOCK_PIN is carried by:
 #
 #   .github/workflows/jam-determinism.yml  — CI's NOCK_PIN env
+#   .github/workflows/ci.yml               — CI's NOCK_PIN env
 #   docker/NOCKCHAIN_COMMIT                 — the docker pin-of-record
+#   crates/*/Cargo.toml                     — every nockchain git link's rev
+#
+# VESL_WALLET_PIN is carried by ci.yml and every vesl-wallet git link's
+# rev in crates/*/Cargo.toml.
 #
 # Audit H-21 flagged the local (gitignored) Dockerfile as historically
 # diverged from CI's pin. The tracked docker/NOCKCHAIN_COMMIT is now the
@@ -14,8 +19,8 @@
 #
 # Checks performed:
 #   1. SHA shape: both sites must hold a 40-char lowercase hex SHA.
-#   2. Agreement: both sites must hold the SAME SHA. Bump them
-#      together via scripts/bump-pin.sh nock <sha>.
+#   2. Agreement: every site must hold the SAME SHA. Bump NOCK_PIN's
+#      sites together via scripts/bump-pin.sh nock <sha>.
 #   3. Existence: SHA must be reachable in the nockchain repo. Prefers
 #      sibling ../nockchain/ rev-parse (offline-friendly); falls back
 #      to `git ls-remote` (requires network). On network failure, warns
@@ -109,6 +114,40 @@ if [[ -n "$jam_sha" && -n "$docker_sha" ]]; then
         err "NOCK_PIN: jam-determinism.yml ($jam_sha) / ci.yml (${ci_sha:-missing}) / $DOCKER_PIN ($docker_sha) disagree"
         err "  bump all atomically via: scripts/bump-pin.sh nock <sha>"
     fi
+fi
+
+# --- Cargo git links (each crate's rev equals its pin) ---
+manifest_revs() {
+    # $1: git URL. Prints "<file> <rev>" for each dependency line naming it.
+    local url="$1"
+    grep -HE "git = \"$url\"" crates/*/Cargo.toml \
+        | sed -nE 's/^([^:]+):.*rev = "([0-9a-f]+)".*/\1 \2/p'
+    grep -HE "git = \"$url\"" crates/*/Cargo.toml | grep -v 'rev = "' \
+        | sed -E 's/^([^:]+):.*/\1 none/'
+}
+wallet_sha=$(extract_sha "$CI_WF" 'VESL_WALLET_PIN:[[:space:]]*[0-9a-f]+')
+validate_sha_shape "$CI_WF VESL_WALLET_PIN" "$wallet_sha"
+check_links() {
+    # $1: label, $2: git URL, $3: pin
+    local label="$1" url="$2" pin="$3" n=0 bad=0 file rev
+    while read -r file rev; do
+        [[ -z "$file" ]] && continue
+        n=$((n + 1))
+        if [[ "$rev" != "$pin" ]]; then
+            err "$label: $file links $url at '$rev', not $pin"
+            bad=1
+        fi
+    done < <(manifest_revs "$url")
+    if [[ $n -eq 0 ]]; then
+        err "$label: no crate links $url by git"
+    elif [[ $bad -eq 0 ]]; then
+        ok "$label: $n git link(s) in crates/*/Cargo.toml at $pin"
+    fi
+}
+[[ -n "$jam_sha" ]] && check_links "NOCK_PIN" "https://github.com/nockchain/nockchain" "$jam_sha"
+[[ -n "$wallet_sha" ]] && check_links "VESL_WALLET_PIN" "https://github.com/zkvesl/vesl-wallet" "$wallet_sha"
+if grep -nE 'path = "(\.\./)+(nockchain|vesl-wallet)/' crates/*/Cargo.toml; then
+    err "a crate links nockchain or vesl-wallet by folder; link them by git at their pins"
 fi
 
 # --- Existence ---

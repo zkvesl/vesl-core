@@ -113,10 +113,10 @@ Run it after any `protocol/lib/*-kernel.hoon` edit, before you push.
 ## Running tests
 
 ```bash
-# Rust workspace tests. Requires a sibling nockchain checkout at
-# ../nockchain (the workspace's nockchain crate path-deps resolve
-# against it). Incremental ~10s warm; cold (first clone) ~5-8 min.
-cargo test -p vesl-core
+# Rust workspace tests. nockchain and vesl-wallet come by git at
+# their pinned revs; no sibling checkout is needed. Incremental ~10s
+# warm; cold (first clone) ~5-8 min.
+cargo test -p vesl-core -p vesl-parity-corpus
 
 # Lint gates that CI enforces.
 cargo clippy -p vesl-core -- -D warnings
