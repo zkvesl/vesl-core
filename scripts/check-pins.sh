@@ -116,38 +116,13 @@ if [[ -n "$jam_sha" && -n "$docker_sha" ]]; then
     fi
 fi
 
-# --- Cargo git links (each crate's rev equals its pin) ---
-manifest_revs() {
-    # $1: git URL. Prints "<file> <rev>" for each dependency line naming it.
-    local url="$1"
-    grep -HE "git = \"$url\"" crates/*/Cargo.toml \
-        | sed -nE 's/^([^:]+):.*rev = "([0-9a-f]+)".*/\1 \2/p'
-    grep -HE "git = \"$url\"" crates/*/Cargo.toml | grep -v 'rev = "' \
-        | sed -E 's/^([^:]+):.*/\1 none/'
-}
+# --- Cargo git links (each link's rev equals its pin; Cargo.lock agrees) ---
 wallet_sha=$(extract_sha "$CI_WF" 'VESL_WALLET_PIN:[[:space:]]*[0-9a-f]+')
 validate_sha_shape "$CI_WF VESL_WALLET_PIN" "$wallet_sha"
-check_links() {
-    # $1: label, $2: git URL, $3: pin
-    local label="$1" url="$2" pin="$3" n=0 bad=0 file rev
-    while read -r file rev; do
-        [[ -z "$file" ]] && continue
-        n=$((n + 1))
-        if [[ "$rev" != "$pin" ]]; then
-            err "$label: $file links $url at '$rev', not $pin"
-            bad=1
-        fi
-    done < <(manifest_revs "$url")
-    if [[ $n -eq 0 ]]; then
-        err "$label: no crate links $url by git"
-    elif [[ $bad -eq 0 ]]; then
-        ok "$label: $n git link(s) in crates/*/Cargo.toml at $pin"
+if [[ -n "$jam_sha" && -n "$wallet_sha" ]]; then
+    if ! python3 "$SCRIPT_DIR/check-git-links.py" "$REPO_ROOT" "$jam_sha" "$wallet_sha"; then
+        err "git links: see above"
     fi
-}
-[[ -n "$jam_sha" ]] && check_links "NOCK_PIN" "https://github.com/nockchain/nockchain" "$jam_sha"
-[[ -n "$wallet_sha" ]] && check_links "VESL_WALLET_PIN" "https://github.com/zkvesl/vesl-wallet" "$wallet_sha"
-if grep -nE 'path = "(\.\./)+(nockchain|vesl-wallet)/' crates/*/Cargo.toml; then
-    err "a crate links nockchain or vesl-wallet by folder; link them by git at their pins"
 fi
 
 # --- Existence ---
