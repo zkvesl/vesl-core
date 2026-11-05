@@ -14,6 +14,13 @@
 # Both concern DNS resolution inside the p2p transport. Revisit on every
 # NOCK_PIN bump; drop the ignores once nockchain's libp2p moves to a
 # hickory with the fixes.
+#
+#   RUSTSEC-2026-0387 — crypto-bigint 0.5.5 timing variability, fixed only
+#                        in >=0.7.6. It comes through elliptic-curve 0.13
+#                        under alloy, which nockchain links; 0.13 requires
+#                        crypto-bigint 0.5, so no lock update reaches the
+#                        fix. Drop it once nockchain's alloy moves to an
+#                        elliptic-curve on crypto-bigint 0.7.
 
 [advisories]
-ignore = ["RUSTSEC-2026-0118", "RUSTSEC-2026-0119"]
+ignore = ["RUSTSEC-2026-0118", "RUSTSEC-2026-0119", "RUSTSEC-2026-0387"]
