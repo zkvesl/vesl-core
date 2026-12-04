@@ -32,11 +32,12 @@ name: JAM Determinism
 #   this job takes from the same checkout (NOCK_HOME below) and which differs by 48
 #   files between the fork rev and the upstream pin.
 #
-# ⇒ scripts/CHECKSUMS.sha256 MUST BE BUMPED, in a dedicated commit, from THIS JOB'S
-#   OWN OUTPUT — deliberately not from a local run.  · MEASURED: a local checkout does
-#   NOT reproduce the current committed checksums even at the current HONK_REV, so a
-#   locally-baked value would be unverifiable.  Read the `actual:` lines from the first
-#   red run here and commit those, with a reviewer explanation.
+# ⇒ scripts/CHECKSUMS.sha256 MUST BE BUMPED in a dedicated commit, with a reviewer
+#   explanation.  · MEASURED 2026-12-04: a local run with honk and the hoon tree exported
+#   at HONK_REV reproduces the committed checksums exactly (both 73877be and ed1edfcc),
+#   so a local build may set them; this job still checks them on every push.
+#   ed1edfcc moved one number per kernel: honk stamps a hash of every file in the
+#   hoon/ folder into the kernel, and upstream changed files no kernel imports.
 #
 # NOCK_PIN still pins the nockchain tree for every other consumer.  It is NOT used by
 # this job — the hoon tree comes from the HONK_REV checkout below.
