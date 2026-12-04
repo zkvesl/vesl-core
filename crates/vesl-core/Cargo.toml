@@ -32,13 +32,13 @@ vesl-wallet-spec = { git = "https://github.com/zkvesl/vesl-wallet", rev = "550f8
 vesl-wallet = { git = "https://github.com/zkvesl/vesl-wallet", rev = "550f86df2cac0a678f3611770e8e477ec63315a9", default-features = false }
 
 # Nockchain monorepo crates, by git at the pinned commit (NOCK_PIN).
-nockapp = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382", default-features = false }
-nockvm = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
-nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
-nockchain-types = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
-noun-serde = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
-nockvm_macros = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
-ibig = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockapp = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4", default-features = false }
+nockvm = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
+nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
+nockchain-types = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
+noun-serde = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
+nockvm_macros = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
+ibig = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
 
 # Standard deps
 anyhow = "1.0"
@@ -53,7 +53,7 @@ clap = { version = "4", features = ["derive"], optional = true }
 # Upstream wallet planner — fee-formula cross-check only. Its word
 # counting prices `hax` at one word and cannot cost a proof-carrying
 # witness, so the fee module counts nouns itself.
-wallet-tx-builder = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+wallet-tx-builder = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
 
 [features]
 default = []

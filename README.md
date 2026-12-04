@@ -70,7 +70,7 @@ The nightly is pinned to a date, not floating. `nockvm` uses the unstable `core:
 Kernel JAMs are built with **honk**, the native Hoon compiler:
 
 ```bash
-cargo install --locked --force --path ../nockchain/crates/honk --bin honk
+cargo install --locked --force --path ../nockchain/crates/tools/honk --bin honk
 honk --new --output out.jam --prelude hoon/common/hoon.hoon hoon/lib/<name>-kernel.hoon hoon
 ```
 

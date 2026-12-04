@@ -48,7 +48,7 @@ fi
 if ! command -v honk >/dev/null 2>&1; then
     echo "error: honk not on PATH." >&2
     echo "       install it from the pinned nockchain checkout:" >&2
-    echo "       cargo install --locked --force --path \$NOCK_HOME/crates/honk --bin honk" >&2
+    echo "       cargo install --locked --force --path \$NOCK_HOME/crates/tools/honk --bin honk" >&2
     exit 2
 fi
 
@@ -127,7 +127,7 @@ if [[ "$status" -ne 0 ]]; then
     echo "" >&2
     echo "If kernel sources are UNMODIFIED, your local honk may be stale" >&2
     echo "relative to the pinned compiler rev (reinstall: cargo install --locked" >&2
-    echo "--force --path \$NOCK_HOME/crates/honk --bin honk), or the committed" >&2
+    echo "--force --path \$NOCK_HOME/crates/tools/honk --bin honk), or the committed" >&2
     echo "JAMs predate the current NOCK_PIN and need regen." >&2
     exit 1
 fi

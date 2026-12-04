@@ -7,7 +7,7 @@ license = "MIT OR Apache-2.0"
 
 [dependencies]
 # Nockchain monorepo crate, by git at the pinned commit (NOCK_PIN).
-nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
 subtle = "2"
 tracing = "0.1"
 serde = { version = "1", features = ["derive"], optional = true }

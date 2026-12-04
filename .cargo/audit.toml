@@ -1,26 +1,30 @@
 # cargo-audit policy.
 #
-# Ignored advisories are transitive via nockchain's libp2p stack
-# (hickory-proto <- hickory-resolver <- libp2p-dns <- libp2p <-
-# nockchain-libp2p-io), whose git-pinned rust-libp2p requires
-# hickory 0.25.0-alpha.x. Neither advisory is fixable from this repo:
-#
-#   RUSTSEC-2026-0118 — hickory-proto NSEC3 validation loop: no fixed
-#                        release exists at all.
-#   RUSTSEC-2026-0119 — hickory-proto O(n^2) name compression: fixed
-#                        only in >=0.26.1, a major bump rust-libp2p has
-#                        not taken yet.
-#
-# Both concern DNS resolution inside the p2p transport. Revisit on every
-# NOCK_PIN bump; drop the ignores once nockchain's libp2p moves to a
-# hickory with the fixes.
-#
 #   RUSTSEC-2026-0387 — crypto-bigint 0.5.5 timing variability, fixed only
 #                        in >=0.7.6. It comes through elliptic-curve 0.13
 #                        under alloy, which nockchain links; 0.13 requires
 #                        crypto-bigint 0.5, so no lock update reaches the
 #                        fix. Drop it once nockchain's alloy moves to an
 #                        elliptic-curve on crypto-bigint 0.7.
+#
+# Revisit on every NOCK_PIN bump. The two hickory-proto ignores
+# (RUSTSEC-2026-0118, -0119) came out at nockchain ed1edfcc, whose libp2p
+# 0.57.1 takes hickory 0.26.4.
+
+#   RUSTSEC-2026-0620 — curve25519-dalek 4.1.3: on a nightly compiler (as
+#                        here) and a CPU with AVX-512, a scalar multiplication
+#                        of an attacker-chosen Edwards point can come out
+#                        wrong. It comes through nockchain's nockvm crypto and
+#                        libp2p identity; x-only X25519 is unaffected. The fix
+#                        is 5.1, a major version nockchain's pinned crates do
+#                        not accept. Drop it once nockchain moves.
+#   RUSTSEC-2026-0459 — libsqlite3-sys 0.35.0 (bundled SQLite before 3.54.0)
+#                        can return uninitialized memory when it opens a
+#                        database whose -wal file a less trusted party wrote.
+#                        nockapp opens SQLite only for a kernel's own event
+#                        log, which the same operator writes. nockchain pins
+#                        0.35 through diesel; the fix is 0.39. Drop it once
+#                        nockchain moves.
 
 [advisories]
-ignore = ["RUSTSEC-2026-0118", "RUSTSEC-2026-0119", "RUSTSEC-2026-0387"]
+ignore = ["RUSTSEC-2026-0387", "RUSTSEC-2026-0620", "RUSTSEC-2026-0459"]

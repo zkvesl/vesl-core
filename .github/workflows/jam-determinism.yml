@@ -48,8 +48,8 @@ on:
     branches: [main]
 
 env:
-  NOCK_PIN: 73877be29bd1fafeeade1be7b95aebb0f64d8382
-  HONK_REV: 73877be29bd1fafeeade1be7b95aebb0f64d8382
+  NOCK_PIN: ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4
+  HONK_REV: ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4
 
 jobs:
   jam-determinism:
@@ -83,7 +83,7 @@ jobs:
       - name: Install honk (cache miss only)
         if: steps.honk-cache.outputs.cache-hit != 'true'
         working-directory: nockchain
-        run: cargo install --locked --force --path crates/honk --bin honk
+        run: cargo install --locked --force --path crates/tools/honk --bin honk
 
       - name: Set up hoon symlinks
         working-directory: vesl-core

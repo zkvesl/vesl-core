@@ -22,8 +22,8 @@ license = "MIT OR Apache-2.0"
 # runs `--workspace`. A target nothing names does not exist.
 
 [dependencies]
-nockchain-types = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
-nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "73877be29bd1fafeeade1be7b95aebb0f64d8382" }
+nockchain-types = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
+nockchain-math = { git = "https://github.com/nockchain/nockchain", rev = "ed1edfcc988d1a6846e4dfdb10eff0fd05295ff4" }
 vesl-core = { path = "../vesl-core" }
 anyhow = "1.0"
 bytes = "1"
