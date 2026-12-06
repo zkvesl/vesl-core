@@ -19,3 +19,16 @@ nock-noun-rs = { path = "../../crates/nock-noun-rs" }
 tokio = { version = "1.32", features = ["rt-multi-thread", "macros"] }
 anyhow = "1.0"
 sha2 = "0.10"
+
+[patch."https://github.com/nockchain/nockchain"]
+# vesl-core's crates fetch nockchain from GitHub, while this template
+# uses the sibling nockchain clone. Point the GitHub source at that same
+# clone, so the build holds one copy of each nockchain crate.
+# vesl-nockup's sync.sh drops this block and appends its own.
+nockapp         = { path = "../../../nockchain/crates/lib/nockapp" }
+nockvm          = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm" }
+nockvm_macros   = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm_macros" }
+ibig            = { path = "../../../nockchain/crates/lib/nockvm/rust/ibig" }
+nockchain-math  = { path = "../../../nockchain/crates/lib/nockchain-math" }
+nockchain-types = { path = "../../../nockchain/crates/lib/nockchain-types" }
+noun-serde      = { path = "../../../nockchain/crates/lib/noun-serde" }

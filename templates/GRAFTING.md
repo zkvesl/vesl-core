@@ -11,7 +11,7 @@ The Graft pattern attaches Vesl's verification infrastructure to your kernel as 
 ## Prerequisites
 
 - **Pinned nightly Rust** — nockvm requires nightly features, and `core::hint::cold_path()` pins the date: `rustup toolchain install nightly-2026-04-03`, then `cargo +nightly-2026-04-03 build`
-- **honk** in your PATH — `cargo install --locked --force --path $NOCK_HOME/crates/honk --bin honk`
+- **honk** in your PATH — `cargo install --locked --force --path $NOCK_HOME/crates/tools/honk --bin honk`
 - **`$NOCK_HOME`** set to your nockchain monorepo root (only needed if not using bundled deps)
 
 ## What You Get
