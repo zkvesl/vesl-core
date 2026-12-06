@@ -10,9 +10,9 @@ name = "graft-hash-gate"
 path = "src/main.rs"
 
 [dependencies]
-nockapp = { path = "../../../nockchain/crates/nockapp" }
-nockvm = { path = "../../../nockchain/crates/nockvm/rust/nockvm" }
-nockvm_macros = { path = "../../../nockchain/crates/nockvm/rust/nockvm_macros" }
+nockapp = { path = "../../../nockchain/crates/lib/nockapp" }
+nockvm = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm" }
+nockvm_macros = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm_macros" }
 
 # Vesl — Mint for commitment, no RAG dependencies needed
 vesl-core = { path = "../../crates/vesl-core" }

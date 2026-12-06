@@ -10,10 +10,10 @@ path = "src/main.rs"
 
 [dependencies]
 # NockVM — adjust paths to your nockchain clone
-nockapp = { path = "../../../nockchain/crates/nockapp", default-features = false }
-nockvm = { path = "../../../nockchain/crates/nockvm/rust/nockvm" }
-nockvm_macros = { path = "../../../nockchain/crates/nockvm/rust/nockvm_macros" }
-zkvm-jetpack = { path = "../../../nockchain/crates/zkvm-jetpack" }
+nockapp = { path = "../../../nockchain/crates/lib/nockapp", default-features = false }
+nockvm = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm" }
+nockvm_macros = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm_macros" }
+zkvm-jetpack = { path = "../../../nockchain/crates/lib/zkvm-jetpack" }
 
 # Vesl SDK — adjust paths to your vesl clone
 vesl-core = { path = "../../crates/vesl-core" }

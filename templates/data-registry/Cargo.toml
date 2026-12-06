@@ -10,9 +10,9 @@ name = "data-registry"
 path = "src/main.rs"
 
 [dependencies]
-nockapp = { path = "../../../nockchain/crates/nockapp" }
-nockvm = { path = "../../../nockchain/crates/nockvm/rust/nockvm" }
-nockvm_macros = { path = "../../../nockchain/crates/nockvm/rust/nockvm_macros" }
+nockapp = { path = "../../../nockchain/crates/lib/nockapp" }
+nockvm = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm" }
+nockvm_macros = { path = "../../../nockchain/crates/lib/nockvm/rust/nockvm_macros" }
 
 tokio = { version = "1.32", features = ["rt-multi-thread", "macros"] }
 anyhow = "1.0"
